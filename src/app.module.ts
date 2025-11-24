@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BullModule } from '@nestjs/bull';
+import { OrdersModule } from './orders/orders.module';
 
 @Module({
   imports: [
@@ -45,6 +46,8 @@ import { BullModule } from '@nestjs/bull';
         },
       }),
     }),
+
+    OrdersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
