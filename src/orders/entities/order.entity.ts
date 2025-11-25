@@ -5,12 +5,13 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   Index,
+  BaseEntity,
 } from 'typeorm';
 import { OrderItem } from '../interfaces/order-item.interface';
 import { OrderStatus } from '../enums/order-status.enum';
 
 @Entity('orders')
-export class Order {
+export class Order extends BaseEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
