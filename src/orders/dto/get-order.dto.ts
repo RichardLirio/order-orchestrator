@@ -1,34 +1,40 @@
-import { IsEnum, IsIn, IsInt, IsOptional } from 'class-validator';
+import { IsOptional, IsString, IsInt, Min } from 'class-validator';
 import { Type } from 'class-transformer';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { OrderStatus } from '../enums/order-status.enum';
-import { PaginationDto } from 'src/utils/dto/pagination.dto';
 
-export class GetOrderDto implements PaginationDto {
+export class GetOrderDto {
+  @ApiPropertyOptional({ description: 'Número da página', default: 1 })
   @IsOptional()
-  @IsInt()
   @Type(() => Number)
-  page?: number;
-
-  @IsOptional()
   @IsInt()
-  @Type(() => Number)
-  limit?: number;
+  @Min(1)
+  page?: number = 1;
 
+  @ApiPropertyOptional({ description: 'Itens por página', default: 10 })
   @IsOptional()
-  @Type(() => String)
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  limit?: number = 10;
+
+  @ApiPropertyOptional({ description: 'Filtrar por email do cliente' })
+  @IsOptional()
+  @IsString()
   customerEmail?: string;
 
+  @ApiPropertyOptional({ description: 'Filtrar por nome do cliente' })
   @IsOptional()
-  @IsInt()
-  @Type(() => String)
+  @IsString()
   customerName?: string;
 
+  @ApiPropertyOptional({ description: 'Filtrar por status' })
   @IsOptional()
-  @IsEnum(OrderStatus)
   @Type(() => Number)
   status?: OrderStatus;
 
+  @ApiPropertyOptional({ enum: ['ASC', 'DESC'], default: 'DESC' })
   @IsOptional()
-  @IsIn(['ASC', 'DESC'])
-  order?: 'ASC' | 'DESC';
+  @IsString()
+  order?: 'ASC' | 'DESC' = 'DESC';
 }

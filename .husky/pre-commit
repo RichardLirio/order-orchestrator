@@ -1,1 +1,6 @@
-npm test
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🚧 Rodando Testes E2E antes de enviar para o repositório..."
+
+npm run test:e2e
