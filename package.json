@@ -23,8 +23,11 @@
     "migration:generate": "typeorm-ts-node-commonjs migration:generate -d src/lib/typeorm/data-source.ts",
     "migration:run": "typeorm-ts-node-commonjs migration:run -d src/lib/typeorm/data-source.ts",
     "migration:revert": "typeorm-ts-node-commonjs migration:revert -d src/lib/typeorm/data-source.ts",
-    "pretest:e2e": "docker exec orders_postgres psql -U desafio_user -d orders_db -c \"CREATE DATABASE orders_db_test;\" || echo Database already exists",
-    "test:e2e": "jest --config ./test/jest-e2e.json --runInBand"
+   "docker:test:up": "docker-compose -f docker-compose.test.yml up -d",
+    "docker:test:down": "docker-compose -f docker-compose.test.yml down",
+    "pretest:e2e": "npm run docker:test:up && node -e \"setTimeout(()=>{}, 5000)\"", 
+    "test:e2e": "jest --config ./test/jest-e2e.json --runInBand",
+    "posttest:e2e": "npm run docker:test:down"
   },
   "dependencies": {
     "@nestjs/axios": "^4.0.1",

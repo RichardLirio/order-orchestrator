@@ -4,6 +4,8 @@ import { BullModule } from '@nestjs/bull';
 import { Order } from './entities/order.entity';
 import { OrdersService } from './orders.service';
 import { OrdersController } from './orders.controller';
+import { HttpModule } from '@nestjs/axios';
+import { OrderProcessor } from './orders.processor';
 
 @Module({
   imports: [
@@ -11,9 +13,10 @@ import { OrdersController } from './orders.controller';
     BullModule.registerQueue({
       name: 'orders-queue',
     }),
+    HttpModule,
   ],
   controllers: [OrdersController],
-  providers: [OrdersService],
+  providers: [OrdersService, OrderProcessor],
   exports: [OrdersService],
 })
 export class OrdersModule {}

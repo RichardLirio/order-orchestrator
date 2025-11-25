@@ -39,6 +39,8 @@ describe('Orders Controller (E2E)', () => {
 
     dataSource = moduleFixture.get<DataSource>(DataSource);
     ordersQueue = moduleFixture.get<Queue>(getQueueToken('orders-queue'));
+
+    await ordersQueue.pause();
   });
 
   beforeEach(async () => {
