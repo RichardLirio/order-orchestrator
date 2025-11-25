@@ -18,6 +18,7 @@ import {
   Pagination,
   paginate,
 } from 'nestjs-typeorm-paginate';
+import { JobCounts } from 'bull';
 
 @Injectable()
 export class OrdersService {
@@ -57,7 +58,8 @@ export class OrdersService {
             type: 'exponential',
             delay: 5000,
           },
-          removeOnComplete: true,
+          removeOnComplete: 1000,
+          removeOnFail: 1000,
         },
       );
 
@@ -118,5 +120,9 @@ export class OrdersService {
     }
 
     return order;
+  }
+
+  async getMetrics(): Promise<JobCounts> {
+    return this.orderQueue.getJobCounts();
   }
 }

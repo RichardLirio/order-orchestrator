@@ -15,6 +15,7 @@ import { CreateOrderDto } from './dto/create-order.dto';
 import { GetOrderDto } from './dto/get-order.dto';
 import { Pagination } from 'nestjs-typeorm-paginate';
 import { Order } from './entities/order.entity';
+import { JobCounts } from 'bull';
 
 @ApiTags('Orders')
 @Controller()
@@ -58,5 +59,29 @@ export class OrdersController {
   @ApiResponse({ status: 404, description: 'Pedido não encontrado.' })
   findOne(@Param('id', ParseUUIDPipe) id: string): Promise<Order> {
     return this.ordersService.findOne(id);
+  }
+
+  @Get('queue/metrics')
+  @ApiOperation({
+    summary: 'Métricas da Fila',
+    description:
+      'Exibe a contagem de jobs na fila por status (waiting, active, completed, failed, delayed).',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Métricas recuperadas com sucesso.',
+    schema: {
+      example: {
+        waiting: 0,
+        active: 1,
+        completed: 15,
+        failed: 2,
+        delayed: 0,
+        paused: 0,
+      },
+    },
+  })
+  getMetrics(): Promise<JobCounts> {
+    return this.ordersService.getMetrics();
   }
 }
